@@ -120,8 +120,14 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial getFirstDerivation() {
-		// TODO (Question 5): implement
-		return null;
+		if (this.getDegree() == 0 || this.getDegree() == 1) {
+			return new Polynomial();
+		}
+		double[] newCoefficients = new double[this.getDegree()];
+		for (int i = 0; i < newCoefficients.length; i++) {
+			newCoefficients[i] = this.getCoefficient(i + 1) * (i + 1);
+		}
+		return new Polynomial(newCoefficients);
 	}
 
 	/*
