@@ -4,7 +4,6 @@ import java.util.ArrayList;
 
 import il.ac.tau.cs.software1.components.*;
 import il.ac.tau.cs.software1.framework.*;
-import il.ac.tau.cs.software1.riddle.a.A;
 
 public abstract class GameObject {
 
