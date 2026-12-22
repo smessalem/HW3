@@ -4,7 +4,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.Collections;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Comparator;
 
 public class CollectionsExercise {
 
@@ -36,8 +38,16 @@ public class CollectionsExercise {
 	 * @pre: the numbers in lst are not negative
 	 * @post: lst is not changed
 	 */
+
+	public static Comparator<Integer> comparatorByP(int p) {
+		return (a, b) -> {
+			return Double.compare(Math.cos(a % p), Math.cos(b % p));
+		};
+	}
+
 	public static List<Integer> weirdSort(List<Integer> lst, int p) { // Question 15
-		// TODO: implement
-		return null;
+		List<Integer> sorted = new ArrayList<>(lst);
+		Collections.sort(sorted, comparatorByP(p));
+		return sorted;
 	}
 }
